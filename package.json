@@ -21,7 +21,7 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test",
     "verify": "node bin/cli.mjs verify",
     "demo": "node bin/cli.mjs demo"
   },
