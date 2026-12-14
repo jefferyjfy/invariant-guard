@@ -1,0 +1,53 @@
+{
+  "name": "invariant-guard",
+  "version": "1.0.0",
+  "description": "Deterministic PreToolUse hard regression blocker for AI coding agents (Claude Code, OpenAI Codex CLI, Cursor, Antigravity). Zero dependencies.",
+  "type": "module",
+  "main": "./lib/guard.mjs",
+  "exports": {
+    ".": "./lib/guard.mjs"
+  },
+  "bin": {
+    "invariant-guard": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify": "node bin/cli.mjs verify",
+    "demo": "node bin/cli.mjs demo"
+  },
+  "keywords": [
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity",
+    "ai-agent",
+    "guardrails",
+    "pretooluse",
+    "regression",
+    "hooks",
+    "mcp",
+    "invariants",
+    "safety",
+    "zero-dependency"
+  ],
+  "author": "jefferyjfy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jefferyjfy/invariant-guard.git"
+  },
+  "homepage": "https://github.com/jefferyjfy/invariant-guard#readme",
+  "bugs": {
+    "url": "https://github.com/jefferyjfy/invariant-guard/issues"
+  }
+}

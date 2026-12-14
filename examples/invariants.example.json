@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "invariants": [
+    {
+      "id": "INV-001",
+      "title": "Stripe webhook signature verification must remain enforced",
+      "severity": "critical",
+      "file": "src/payments/webhook.ts",
+      "userStatement": "Never disable or bypass stripe.webhooks.constructEvent() signature verification on payment webhooks.",
+      "mustMatch": [
+        {
+          "pattern": "webhooks\\.constructEvent\\s*\\(",
+          "description": "Must verify incoming Stripe webhook signatures via webhooks.constructEvent()"
+        }
+      ],
+      "mustNotMatch": [
+        {
+          "pattern": "SKIP_WEBHOOK_VERIFY|bypassSignature|JSON\\.parse\\s*\\(\\s*rawBody",
+          "description": "Must never bypass webhook signature verification or parse rawBody directly"
+        }
+      ]
+    },
+    {
+      "id": "INV-002",
+      "title": "Auth middleware must enforce JWT expiration and disallow alg:none",
+      "severity": "critical",
+      "file": "src/auth/jwt.ts",
+      "userStatement": "JWT verification must always enforce token expiration and must never allow unsigned alg:none tokens.",
+      "mustMatch": [
+        {
+          "pattern": "jwt\\.verify\\s*\\(",
+          "description": "Must verify tokens using jwt.verify()"
+        }
+      ],
+      "mustNotMatch": [
+        {
+          "pattern": "ignoreExpiration\\s*:\\s*true",
+          "description": "Must never disable JWT expiration checking"
+        },
+        {
+          "pattern": "algorithms\\s*:\\s*\\[[^\\]]*['\"]none['\"]",
+          "description": "Must never permit unsigned alg:none JWT tokens"
+        }
+      ]
+    },
+    {
+      "id": "INV-003",
+      "title": "Production DB config must never hardcode credentials or destructive DDL",
+      "severity": "critical",
+      "file": "src/db/config.ts",
+      "userStatement": "Database configuration must read credentials from environment variables and never run DROP TABLE or TRUNCATE.",
+      "mustMatch": [
+        {
+          "pattern": "process\\.env\\.DATABASE_URL",
+          "description": "Must source production DB connection string from process.env.DATABASE_URL"
+        }
+      ],
+      "mustNotMatch": [
+        {
+          "pattern": "postgres(?:ql)?://[^\\s'\"]+:[^\\s'\"]+@|password\\s*[:=]\\s*['\"][^'\"]{4,}['\"]",
+          "flags": "i",
+          "description": "Must never hardcode database passwords or credential URIs"
+        },
+        {
+          "pattern": "\\bDROP\\s+TABLE\\b|\\bTRUNCATE\\s+TABLE\\b",
+          "flags": "i",
+          "description": "Must never embed destructive DROP TABLE or TRUNCATE TABLE statements"
+        }
+      ]
+    },
+    {
+      "id": "INV-004",
+      "title": "LLM client must never fall back to paid API keys when subscription mode is locked",
+      "severity": "critical",
+      "file": "src/llm/client.ts",
+      "userStatement": "Subscription-only LLM clients must strip API key fallbacks and enforce hard circuit-breaker limits.",
+      "mustMatch": [
+        {
+          "pattern": "allowCreditsFallback\\s*[:=]\\s*false",
+          "description": "Must keep paid credits fallback explicitly disabled"
+        }
+      ],
+      "mustNotMatch": [
+        {
+          "pattern": "process\\.env\\.OPENAI_API_KEY|allowCreditsFallback\\s*[:=]\\s*true",
+          "description": "Must never fall back to paid API key or credits billing"
+        }
+      ]
+    }
+  ]
+}

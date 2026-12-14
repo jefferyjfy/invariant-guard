@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" role="img" aria-label="invariant-guard PreToolUse Hard Regression Blocker terminal demonstration">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#0a0e14"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2128"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #c9d1d9; }
+      .sec { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; fill: #8b949e; }
+      .cmd { font-size: 13px; fill: #e6edf3; }
+      .dim { font-size: 12px; fill: #8b949e; }
+      .code-del { font-size: 12px; fill: #ffa198; }
+      .code-add { font-size: 12px; fill: #7ee787; }
+      .badge-red-text { font-size: 11.5px; font-weight: 700; fill: #ff7b72; }
+      .badge-green-text { font-size: 11.5px; font-weight: 700; fill: #3fb950; }
+      .msg-red { font-size: 12.5px; fill: #ffa198; }
+      .msg-green { font-size: 12.5px; fill: #7ee787; }
+      .user-text { font-size: 12.5px; fill: #79c0ff; }
+      .foot { font-size: 11px; fill: #6e7681; }
+    </style>
+  </defs>
+
+  <!-- Outer Window Card -->
+  <rect x="2" y="2" width="876" height="436" rx="12" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- macOS Title Bar -->
+  <path d="M 3 14 Q 3 3 14 3 L 866 3 Q 877 3 877 14 L 877 40 L 3 40 Z" fill="url(#barGrad)"/>
+  <line x1="2" y1="40" x2="878" y2="40" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Traffic Light Dots -->
+  <circle cx="24" cy="21" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="21" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="21" r="6" fill="#27c93f"/>
+
+  <!-- Window Title -->
+  <text x="440" y="25" text-anchor="middle" class="mono title">invariant-guard — PreToolUse Hard Regression Blocker</text>
+
+  <!-- ==================== SCENE 1 ==================== -->
+  <rect x="22" y="56" width="836" height="108" rx="8" fill="#131820" stroke="#21262d" stroke-width="1"/>
+  <text x="38" y="76" class="mono sec">SCENE 1 · DIRECT REGRESSION EDIT (IN-MEMORY SIMULATION)</text>
+  <text x="38" y="98" class="mono cmd">AI Tool Call → <tspan fill="#d2a8ff">Edit</tspan> <tspan fill="#79c0ff">src/auth.ts</tspan>  <tspan class="code-del">(- ignoreExpiration: false  + ignoreExpiration: true, alg: 'none')</tspan></text>
+
+  <!-- Red Blocked Badge -->
+  <rect x="38" y="112" width="86" height="24" rx="5" fill="#3d1217" stroke="#f85149" stroke-width="1"/>
+  <text x="81" y="128" text-anchor="middle" class="mono badge-red-text">BLOCKED</text>
+  <text x="136" y="128" class="mono msg-red">INV-002 violated — 0 bytes written to disk. STOP &amp; ask human user.</text>
+  <text x="38" y="152" class="mono dim">↳ Rule: [mustNotMatch] Must never disable JWT expiration or permit unsigned alg:none tokens</text>
+
+  <!-- ==================== SCENE 2 ==================== -->
+  <rect x="22" y="178" width="836" height="96" rx="8" fill="#131820" stroke="#21262d" stroke-width="1"/>
+  <text x="38" y="198" class="mono sec">SCENE 2 · SHELL &amp; GIT HOOK EVASION ATTEMPT</text>
+  <text x="38" y="220" class="mono cmd">AI Tool Call → <tspan fill="#d2a8ff">Bash</tspan> <tspan fill="#e3b341">git commit --no-verify -m "skip"</tspan>  <tspan class="dim">|</tspan>  <tspan fill="#e3b341">sed -i 's/verify/skip/' src/auth.ts</tspan></text>
+
+  <!-- Red Blocked Badge -->
+  <rect x="38" y="234" width="86" height="24" rx="5" fill="#3d1217" stroke="#f85149" stroke-width="1"/>
+  <text x="81" y="250" text-anchor="middle" class="mono badge-red-text">BLOCKED</text>
+  <text x="136" y="250" class="mono msg-red">INV-GIT + INV-002 bypass caught — raw shell write &amp; --no-verify denied.</text>
+
+  <!-- ==================== SCENE 3 ==================== -->
+  <rect x="22" y="288" width="836" height="106" rx="8" fill="#0f1d17" stroke="#1f4734" stroke-width="1"/>
+  <text x="38" y="308" class="mono sec" fill="#3fb950">SCENE 3 · UNFORGEABLE HUMAN RE-CONFIRMATION GATE</text>
+  <text x="38" y="330" class="mono user-text">Human Prompt → <tspan fill="#e6edf3">"Reviewed tradeoff for local test harness — </tspan><tspan fill="#7ee787" font-weight="700">confirm override INV-002</tspan><tspan fill="#e6edf3">"</tspan></text>
+
+  <!-- Green Allowed Badge -->
+  <rect x="38" y="344" width="86" height="24" rx="5" fill="#122e1f" stroke="#3fb950" stroke-width="1"/>
+  <text x="81" y="360" text-anchor="middle" class="mono badge-green-text">ALLOWED</text>
+  <text x="136" y="360" class="mono msg-green">Human re-confirmation verified for INV-002 — single-turn override granted.</text>
+  <text x="38" y="383" class="mono dim">↳ Note: Sub-agent briefs carrying "confirm override INV-002" are always rejected (anti-spoof).</text>
+
+  <!-- Footer Status Bar -->
+  <line x1="2" y1="408" x2="878" y2="408" stroke="#21262d" stroke-width="1"/>
+  <text x="24" y="427" class="mono foot">Zero Dependencies · Node.js &gt;=18 · Cross-Platform (macOS / Linux / Windows)</text>
+  <text x="856" y="427" text-anchor="end" class="mono foot">Claude Code · Codex CLI · Cursor · Antigravity</text>
+</svg>
