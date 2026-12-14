@@ -103,8 +103,8 @@ npx --yes invariant-guard demo
 ```bash
 npm install -D invariant-guard
 # or run directly via npx:
-npx invariant-guard init
-npx invariant-guard install-hook
+npx --yes github:jefferyjfy/invariant-guard init
+npx --yes github:jefferyjfy/invariant-guard install-hook
 ```
 
 `init` creates a starter `invariants.json` and prints ready-to-paste hook configs. `install-hook` adds a cross-platform `.git/hooks/pre-commit` gate.

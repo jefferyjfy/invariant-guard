@@ -100,8 +100,8 @@ npx --yes invariant-guard demo
 
 ```bash
 npm install -D invariant-guard
-npx invariant-guard init
-npx invariant-guard install-hook
+npx --yes github:jefferyjfy/invariant-guard init
+npx --yes github:jefferyjfy/invariant-guard install-hook
 ```
 
 ### 3. エージェントの `PreToolUse` フックを設定

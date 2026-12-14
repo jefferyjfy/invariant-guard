@@ -103,8 +103,8 @@ npx --yes invariant-guard demo
 ```bash
 npm install -D invariant-guard
 # 或直接使用 npx 运行：
-npx invariant-guard init
-npx invariant-guard install-hook
+npx --yes github:jefferyjfy/invariant-guard init
+npx --yes github:jefferyjfy/invariant-guard install-hook
 ```
 
 `init` 会生成标准 `invariants.json` 模板并打印开箱即用的 Hook 配置；`install-hook` 会安装跨平台 `.git/hooks/pre-commit` 本地提交校验钩子。

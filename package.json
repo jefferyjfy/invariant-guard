@@ -1,5 +1,5 @@
 {
-  "name": "invariant-guard",
+  "name": "@jefferyjfy/invariant-guard",
   "version": "1.0.0",
   "description": "Deterministic PreToolUse hard regression blocker for AI coding agents (Claude Code, OpenAI Codex CLI, Cursor, Antigravity). Zero dependencies.",
   "type": "module",
