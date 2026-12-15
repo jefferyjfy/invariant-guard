@@ -6,11 +6,11 @@
 
 <h1>🛡️ invariant-guard</h1>
 
-<p><strong>Deterministic <code>PreToolUse</code> Hard Regression Blocker for AI Coding Agents</strong></p>
+<p><strong>Stop AI coding agents from quietly breaking rules you already confirmed.</strong></p>
 
 <p>
-  Lock your non-negotiable engineering requirements in <code>invariants.json</code>.<br/>
-  Every AI edit, patch, or shell command is simulated in memory and <strong>hard-blocked before a single byte touches disk</strong>.
+  Put your must-keep rules in <code>invariants.json</code>.<br/>
+  Every edit or shell command from Claude Code, Codex, or Cursor is checked <strong>before it saves to disk</strong> — bad changes get blocked on the spot unless <em>you</em> explicitly approve them.
 </p>
 
 <p>

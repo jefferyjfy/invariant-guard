@@ -6,11 +6,11 @@
 
 <h1>🛡️ invariant-guard</h1>
 
-<p><strong>AI コーディングエージェント向け・決定的 <code>PreToolUse</code> ハードリグレッションブロッカー</strong></p>
+<p><strong>AI コーディングエージェントが「さっき決めたルール」を勝手に壊すのを防ぐ。</strong></p>
 
 <p>
-  譲れないエンジニアリング要件を <code>invariants.json</code> に固定。<br/>
-  AI による編集・パッチ・シェルコマンドをメモリ上でシミュレートし、<strong>1 バイトもディスクに書き込まれる前に違反を確実にブロック</strong>します。
+  譲れないルールを <code>invariants.json</code> に書いておくだけ。<br/>
+  Claude Code・Codex・Cursor のファイル編集やシェルコマンドを<strong>保存前に毎回チェック</strong>し、違反があれば本人の明示的な許可なしにその場でブロックします。
 </p>
 
 <p>

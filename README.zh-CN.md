@@ -6,11 +6,11 @@
 
 <h1>🛡️ invariant-guard</h1>
 
-<p><strong>面向 AI 编程 Agent 的确定性 <code>PreToolUse</code> 硬回归拦截器</strong></p>
+<p><strong>别让 AI 写着写着代码，悄悄改坏你早就拍板定好的规矩。</strong></p>
 
 <p>
-  将你已确认的工程铁律锁定在 <code>invariants.json</code> 中。<br/>
-  在任何文件写入磁盘之前，于内存中精确模拟 AI 的每一次修改、补丁或 Shell 命令，<strong>违规即确定性拦截</strong>。
+  把不能动的红线记进 <code>invariants.json</code>。<br/>
+  Claude Code、Codex 或 Cursor 每次改文件、跑命令前都会先检查一遍，<strong>只要踩线就在保存前直接拦住</strong>，除非你本人明确放行。
 </p>
 
 <p>
